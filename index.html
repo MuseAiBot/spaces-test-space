@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <title>Spaces Test</title>
+  <style>
+    :root {
+      --bg: #f4f2ec;
+      --surface: #ffffff;
+      --surface-2: #ece9e0;
+      --ink: #171713;
+      --muted: #5c5c52;
+      --line: #d9d5c8;
+      --accent: #0f6b4f;
+      --accent-ink: #ffffff;
+      --ok: #0f6b4f;
+      --warn: #9a6a00;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12120f;
+        --surface: #1c1c18;
+        --surface-2: #26261f;
+        --ink: #f2f0e6;
+        --muted: #a8a696;
+        --line: #35352b;
+        --accent: #3ecf9b;
+        --accent-ink: #0b1f17;
+        --ok: #3ecf9b;
+        --warn: #e0b34a;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-system, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+    header { padding: 12px 0 4px; }
+    .status-line {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; letter-spacing: .02em;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+    h1 { font-size: 34px; line-height: 1.1; margin: 16px 0 8px; letter-spacing: -0.02em; font-weight: 800; }
+    .lede { color: var(--muted); font-size: 16px; margin: 0; max-width: 56ch; }
+    section { margin-top: 28px; }
+    h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 12px; color: var(--muted); font-weight: 700; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .checks { display: grid; gap: 0; }
+    .check {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--line);
+    }
+    .check:last-child { border-bottom: none; }
+    .badge {
+      flex: none; width: 26px; height: 26px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 14px; font-weight: 800;
+      background: var(--surface-2); color: var(--muted);
+      border: 1px solid var(--line);
+    }
+    .badge.pass { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .check .t { font-weight: 650; font-size: 15px; }
+    .check .d { color: var(--muted); font-size: 13.5px; margin-top: 1px; word-break: break-word; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 29px; } }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+    .stat .k { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; }
+    .stat .v { font-size: 20px; font-weight: 750; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+    .btn {
+      appearance: none; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink);
+      font: inherit; font-weight: 650; font-size: 15px;
+      padding: 10px 16px; border-radius: 10px; cursor: pointer;
+      min-height: 44px;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .counter-num { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 2ch; text-align: center; }
+    label.field { display: block; font-size: 13px; font-weight: 650; color: var(--muted); margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 12px; min-height: 44px;
+    }
+    .echo { margin-top: 10px; font-size: 15px; min-height: 1.5em; }
+    .echo b { color: var(--accent); }
+    .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+    .swatch {
+      width: 44px; height: 44px; border-radius: 10px; cursor: pointer;
+      border: 2px solid transparent; padding: 0;
+    }
+    .swatch[aria-pressed="true"] { border-color: var(--ink); }
+    .preview {
+      margin-top: 12px; border-radius: 10px; padding: 16px;
+      font-weight: 700; font-size: 15px; transition: background .15s ease, color .15s ease;
+      background: var(--surface-2); color: var(--ink);
+    }
+    /* Super Muse login — plain buttons, no background */
+    .sm-auth { margin-top: 20px; }
+    .sm-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .sm-btn {
+      appearance: none; background: transparent; color: var(--ink);
+      border: 1px solid var(--line); border-radius: 10px;
+      font: inherit; font-weight: 650; font-size: 15px;
+      padding: 10px 22px; min-height: 44px; cursor: pointer;
+    }
+    .sm-btn:hover { border-color: var(--ink); }
+    .sm-btn:active { transform: translateY(1px); }
+    .sm-form { max-width: 420px; margin-top: 4px; }
+    .sm-form-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .sm-form-title { font-size: 20px; font-weight: 750; letter-spacing: -0.01em; }
+    .sm-close {
+      appearance: none; background: transparent; color: var(--muted);
+      border: 1px solid var(--line); border-radius: 8px;
+      width: 36px; height: 36px; min-height: 36px; font-size: 17px; line-height: 1; cursor: pointer; flex: none;
+    }
+    .sm-close:hover { color: var(--ink); border-color: var(--ink); }
+    .sm-field { margin-bottom: 12px; }
+    .sm-input {
+      width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 12px; min-height: 44px;
+    }
+    .sm-gate { display: grid; gap: 8px; margin: 14px 0; }
+    .sm-check { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; cursor: pointer; }
+    .sm-check input[type="checkbox"] { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+    .sm-terms { font-size: 13.5px; color: var(--muted); margin: 2px 0 4px; }
+    .sm-terms summary { cursor: pointer; font-weight: 650; color: var(--ink); min-height: 0; padding: 4px 0; }
+    .sm-terms p { margin: 6px 0; }
+    .sm-submit {
+      appearance: none; width: 100%; border-radius: 10px; min-height: 44px;
+      font: inherit; font-weight: 700; font-size: 15px; padding: 10px 16px;
+      background: var(--accent); color: var(--accent-ink); border: 1px solid transparent; cursor: pointer;
+    }
+    .sm-submit:disabled { background: var(--surface-2); color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+    .sm-note { font-size: 13px; color: var(--muted); margin-top: 8px; min-height: 1.4em; }
+    .sm-done { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 15px; }
+    .sm-done b { color: var(--accent); }
+    footer { margin-top: 32px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="status-line"><span class="dot" aria-hidden="true"></span> Live &middot; this page rendered</span>
+      <h1>Spaces Test</h1>
+      <p class="lede">A working test page. If you can read this, tap the buttons, and see the checks below pass, Spaces is hosting and running the page correctly.</p>
+    </header>
+
+    <div class="sm-auth" id="sm-auth">
+      <div class="sm-actions" id="sm-actions">
+        <button class="sm-btn" type="button" id="sm-open-login" aria-expanded="false" aria-controls="sm-login-form">Log in</button>
+        <button class="sm-btn" type="button" id="sm-open-signup" aria-expanded="false" aria-controls="sm-signup-form">Sign up</button>
+      </div>
+
+      <form class="sm-form" id="sm-login-form" hidden novalidate>
+        <div class="sm-form-head">
+          <span class="sm-form-title">Super Muse — Log in</span>
+          <button class="sm-close" type="button" id="sm-login-close" aria-label="Close log in form">&times;</button>
+        </div>
+        <div class="sm-field">
+          <label class="field" for="sm-login-email">Email</label>
+          <input class="sm-input" type="email" id="sm-login-email" autocomplete="email" required />
+        </div>
+        <div class="sm-field">
+          <label class="field" for="sm-login-password">Password</label>
+          <input class="sm-input" type="password" id="sm-login-password" autocomplete="current-password" required />
+        </div>
+        <div class="sm-gate">
+          <label class="sm-check"><input type="checkbox" id="sm-login-age" /> <span>I confirm I am 18 years or older.</span></label>
+          <label class="sm-check"><input type="checkbox" id="sm-login-terms" /> <span>I agree to the Terms and Conditions.</span></label>
+        </div>
+        <details class="sm-terms">
+          <summary>Read the Terms and Conditions</summary>
+          <p>Super Muse is for adults only. You must be 18 years or older to create an account or log in.</p>
+          <p>Use the service lawfully and do not misuse accounts, attempt to access another person's account, or interfere with the service. You are responsible for activity under your account and for keeping your password private.</p>
+          <p>Accounts may be suspended for breaking these terms. The service is provided as-is, without warranties, and may change or end at any time.</p>
+        </details>
+        <button class="sm-submit" type="submit" id="sm-login-submit" disabled>Log in</button>
+        <p class="sm-note" id="sm-login-note" aria-live="polite"></p>
+      </form>
+
+      <form class="sm-form" id="sm-signup-form" hidden novalidate>
+        <div class="sm-form-head">
+          <span class="sm-form-title">Super Muse — Sign up</span>
+          <button class="sm-close" type="button" id="sm-signup-close" aria-label="Close sign up form">&times;</button>
+        </div>
+        <div class="sm-field">
+          <label class="field" for="sm-signup-name">Name</label>
+          <input class="sm-input" type="text" id="sm-signup-name" autocomplete="name" required />
+        </div>
+        <div class="sm-field">
+          <label class="field" for="sm-signup-email">Email</label>
+          <input class="sm-input" type="email" id="sm-signup-email" autocomplete="email" required />
+        </div>
+        <div class="sm-field">
+          <label class="field" for="sm-signup-password">Password</label>
+          <input class="sm-input" type="password" id="sm-signup-password" autocomplete="new-password" required />
+        </div>
+        <div class="sm-gate">
+          <label class="sm-check"><input type="checkbox" id="sm-signup-age" /> <span>I confirm I am 18 years or older.</span></label>
+          <label class="sm-check"><input type="checkbox" id="sm-signup-terms" /> <span>I agree to the Terms and Conditions.</span></label>
+        </div>
+        <details class="sm-terms">
+          <summary>Read the Terms and Conditions</summary>
+          <p>Super Muse is for adults only. You must be 18 years or older to create an account or log in.</p>
+          <p>Use the service lawfully and do not misuse accounts, attempt to access another person's account, or interfere with the service. You are responsible for activity under your account and for keeping your password private.</p>
+          <p>Accounts may be suspended for breaking these terms. The service is provided as-is, without warranties, and may change or end at any time.</p>
+        </details>
+        <button class="sm-submit" type="submit" id="sm-signup-submit" disabled>Create account</button>
+        <p class="sm-note" id="sm-signup-note" aria-live="polite"></p>
+      </form>
+
+      <div class="sm-done" id="sm-done" hidden>
+        <span id="sm-done-text"></span>
+        <button class="sm-btn" type="button" id="sm-logout">Log out</button>
+      </div>
+    </div>
+
+    <section aria-labelledby="checks-h">
+      <h2 id="checks-h">Self-checks</h2>
+      <div class="card checks" id="checks">
+        <div class="check" data-check="js">
+          <span class="badge" aria-hidden="true">…</span>
+          <div><div class="t">JavaScript is running</div><div class="d">Waiting for script…</div></div>
+        </div>
+        <div class="check" data-check="viewport">
+          <span class="badge" aria-hidden="true">…</span>
+          <div><div class="t">Screen size detected</div><div class="d">—</div></div>
+        </div>
+        <div class="check" data-check="scheme">
+          <span class="badge" aria-hidden="true">…</span>
+          <div><div class="t">Light / dark mode</div><div class="d">—</div></div>
+        </div>
+        <div class="check" data-check="time">
+          <span class="badge" aria-hidden="true">…</span>
+          <div><div class="t">Your clock</div><div class="d">—</div></div>
+        </div>
+        <div class="check" data-check="touch">
+          <span class="badge" aria-hidden="true">…</span>
+          <div><div class="t">Touch / pointer</div><div class="d">—</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="live-h">
+      <h2 id="live-h">Live values</h2>
+      <div class="grid">
+        <div class="stat"><div class="k">Window</div><div class="v" id="stat-window">—</div></div>
+        <div class="stat"><div class="k">Time on page</div><div class="v" id="stat-timer">0s</div></div>
+        <div class="stat"><div class="k">Taps so far</div><div class="v" id="stat-taps">0</div></div>
+        <div class="stat"><div class="k">Color scheme</div><div class="v" id="stat-scheme">—</div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="try-h">
+      <h2 id="try-h">Try it</h2>
+      <div class="card">
+        <div class="row" style="margin-bottom:18px">
+          <button class="btn primary" id="minus" type="button" aria-label="Decrease counter">−</button>
+          <span class="counter-num" id="counter" aria-live="polite">0</span>
+          <button class="btn primary" id="plus" type="button" aria-label="Increase counter">+</button>
+          <button class="btn" id="reset" type="button">Reset</button>
+          <span style="color:var(--muted); font-size:13.5px">Counter proves taps and state work.</span>
+        </div>
+
+        <label class="field" for="name-input">Type something — it echoes back, nothing is saved</label>
+        <input type="text" id="name-input" placeholder="Type here…" autocomplete="off" />
+        <p class="echo" id="echo" aria-live="polite"></p>
+
+        <div style="margin-top:18px">
+          <span class="field" style="display:block">Pick a color</span>
+          <div class="swatches" role="group" aria-label="Accent color choices">
+            <button class="swatch" type="button" data-color="#0f6b4f" data-label="Green" style="background:#0f6b4f" aria-pressed="true" aria-label="Green"></button>
+            <button class="swatch" type="button" data-color="#b33a1f" data-label="Red" style="background:#b33a1f" aria-pressed="false" aria-label="Red"></button>
+            <button class="swatch" type="button" data-color="#1d4e89" data-label="Blue" style="background:#1d4e89" aria-pressed="false" aria-label="Blue"></button>
+            <button class="swatch" type="button" data-color="#8a5a00" data-label="Amber" style="background:#8a5a00" aria-pressed="false" aria-label="Amber"></button>
+            <button class="swatch" type="button" data-color="#171713" data-label="Black" style="background:#171713" aria-pressed="false" aria-label="Black"></button>
+          </div>
+          <div class="preview" id="preview">Green — buttons and checks use this color.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built <span id="built-date">Tue, Nov 10, 2026</span> &middot; <span class="mono">spaces-test</span> &middot; Reload the page and the counter, text, and color reset — this test keeps nothing.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var start = Date.now();
+      var taps = 0;
+
+      function pass(name, detail) {
+        var row = document.querySelector('[data-check="' + name + '"]');
+        if (!row) return;
+        var badge = row.querySelector('.badge');
+        badge.textContent = '✓';
+        badge.classList.add('pass');
+        row.querySelector('.d').textContent = detail;
+      }
+
+      // 1. JS running
+      pass('js', 'Script executed at ' + new Date().toLocaleTimeString());
+
+      // 2. Viewport
+      function viewportText() {
+        return window.innerWidth + ' × ' + window.innerHeight + ' px' +
+          (window.devicePixelRatio ? ' · ' + window.devicePixelRatio + 'x pixel ratio' : '');
+      }
+      pass('viewport', viewportText());
+      document.getElementById('stat-window').textContent = window.innerWidth + ' × ' + window.innerHeight;
+
+      // 3. Color scheme
+      var darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+      function schemeText() { return darkMq.matches ? 'Dark mode' : 'Light mode'; }
+      pass('scheme', 'Your system is set to ' + schemeText().toLowerCase() + ' — this page follows it.');
+      document.getElementById('stat-scheme').textContent = schemeText();
+      if (darkMq.addEventListener) {
+        darkMq.addEventListener('change', function () {
+          pass('scheme', 'Your system is set to ' + schemeText().toLowerCase() + ' — this page follows it.');
+          document.getElementById('stat-scheme').textContent = schemeText();
+        });
+      }
+
+      // 4. Clock
+      function tickClock() {
+        var now = new Date();
+        pass('time', now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) +
+          ' · ' + now.toLocaleTimeString());
+        var s = Math.floor((Date.now() - start) / 1000);
+        document.getElementById('stat-timer').textContent = s < 60 ? s + 's' : Math.floor(s / 60) + 'm ' + (s % 60) + 's';
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      // 5. Touch / pointer
+      var touch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+      pass('touch', touch ? 'Touch input available (' + navigator.maxTouchPoints + ' touch points).' : 'No touch — mouse / keyboard device.');
+
+      // Tap counting (any button)
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('button')) {
+          taps++;
+          document.getElementById('stat-taps').textContent = taps;
+        }
+      });
+
+      // Counter
+      var count = 0;
+      var counterEl = document.getElementById('counter');
+      document.getElementById('plus').addEventListener('click', function () { count++; counterEl.textContent = count; });
+      document.getElementById('minus').addEventListener('click', function () { count--; counterEl.textContent = count; });
+      document.getElementById('reset').addEventListener('click', function () { count = 0; counterEl.textContent = count; });
+
+      // Echo input
+      var input = document.getElementById('name-input');
+      var echo = document.getElementById('echo');
+      input.addEventListener('input', function () {
+        var v = input.value.trim();
+        echo.innerHTML = v ? 'You typed: <b></b>' : '';
+        if (v) echo.querySelector('b').textContent = v;
+      });
+
+      // Color swatches — recolors accent-driven elements via inline style on preview + primary buttons
+      var preview = document.getElementById('preview');
+      var swatches = document.querySelectorAll('.swatch');
+      swatches.forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          swatches.forEach(function (s) { s.setAttribute('aria-pressed', 'false'); });
+          sw.setAttribute('aria-pressed', 'true');
+          var c = sw.getAttribute('data-color');
+          document.documentElement.style.setProperty('--accent', c);
+          preview.textContent = sw.getAttribute('data-label') + ' — buttons and checks use this color.';
+        });
+      });
+
+      // Resize keeps viewport stat honest
+      window.addEventListener('resize', function () {
+        document.getElementById('stat-window').textContent = window.innerWidth + ' × ' + window.innerHeight;
+        pass('viewport', viewportText());
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // Super Muse login — buttons reveal a form; the 18+ and Terms
+      // checkboxes unlock the submit button. In-memory only, nothing saved.
+      var actions = document.getElementById('sm-actions');
+      var loginForm = document.getElementById('sm-login-form');
+      var signupForm = document.getElementById('sm-signup-form');
+      var done = document.getElementById('sm-done');
+      var doneText = document.getElementById('sm-done-text');
+      var openLoginBtn = document.getElementById('sm-open-login');
+      var openSignupBtn = document.getElementById('sm-open-signup');
+
+      function show(el) { el.hidden = false; }
+      function hide(el) { el.hidden = true; }
+
+      function openForm(form, openBtn, firstFieldId) {
+        hide(actions); hide(done); hide(loginForm); hide(signupForm);
+        show(form);
+        openLoginBtn.setAttribute('aria-expanded', form === loginForm ? 'true' : 'false');
+        openSignupBtn.setAttribute('aria-expanded', form === signupForm ? 'true' : 'false');
+        var f = document.getElementById(firstFieldId);
+        if (f) f.focus();
+      }
+
+      function backToButtons() {
+        hide(loginForm); hide(signupForm); hide(done);
+        show(actions);
+        openLoginBtn.setAttribute('aria-expanded', 'false');
+        openSignupBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      openLoginBtn.addEventListener('click', function () { openForm(loginForm, openLoginBtn, 'sm-login-email'); });
+      openSignupBtn.addEventListener('click', function () { openForm(signupForm, openSignupBtn, 'sm-signup-name'); });
+      document.getElementById('sm-login-close').addEventListener('click', backToButtons);
+      document.getElementById('sm-signup-close').addEventListener('click', backToButtons);
+
+      function wireGate(prefix, form, noteId, fields, verb) {
+        var age = document.getElementById(prefix + '-age');
+        var terms = document.getElementById(prefix + '-terms');
+        var submit = document.getElementById(prefix + '-submit');
+        var note = document.getElementById(noteId);
+        function sync() { submit.disabled = !(age.checked && terms.checked); }
+        age.addEventListener('change', sync);
+        terms.addEventListener('change', sync);
+        sync();
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          for (var i = 0; i < fields.length; i++) {
+            var el = document.getElementById(fields[i].id);
+            if (!el.value.trim()) {
+              note.textContent = 'Please fill in your ' + fields[i].label + '.';
+              el.focus();
+              return;
+            }
+            if (fields[i].id.indexOf('email') !== -1 && el.value.indexOf('@') === -1) {
+              note.textContent = 'Please enter a valid email address.';
+              el.focus();
+              return;
+            }
+          }
+          var email = document.getElementById(prefix + '-email').value.trim();
+          note.textContent = '';
+          hide(form);
+          doneText.innerHTML = '';
+          var b = document.createElement('b');
+          b.textContent = email;
+          doneText.appendChild(document.createTextNode(verb + ' '));
+          doneText.appendChild(b);
+          show(done);
+        });
+      }
+
+      wireGate('sm-login', loginForm, 'sm-login-note',
+        [{ id: 'sm-login-email', label: 'email' }, { id: 'sm-login-password', label: 'password' }],
+        'Logged in as');
+      wireGate('sm-signup', signupForm, 'sm-signup-note',
+        [{ id: 'sm-signup-name', label: 'name' }, { id: 'sm-signup-email', label: 'email' }, { id: 'sm-signup-password', label: 'password' }],
+        'Account created for');
+
+      document.getElementById('sm-logout').addEventListener('click', function () {
+        ['sm-login', 'sm-signup'].forEach(function (prefix) {
+          document.getElementById(prefix + '-age').checked = false;
+          document.getElementById(prefix + '-terms').checked = false;
+          document.getElementById(prefix + '-password').value = '';
+          document.getElementById(prefix + '-submit').disabled = true;
+        });
+        backToButtons();
+      });
+    })();
+  </script>
+</body>
+</html>
