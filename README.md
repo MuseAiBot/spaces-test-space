@@ -1,5 +1,7 @@
 # Spaces Test — Space Backup
 
+![spaces-test-space](assets/hero.svg)
+
 Backup snapshot of the Muse space **Spaces Test** (slug: `spaces-test`), saved **Dec 10, 2026**, in case the space is lost.
 
 ## What this repo holds
