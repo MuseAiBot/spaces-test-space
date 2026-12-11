@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+type: software
+title: spaces-test-space
+version: 0.1.0
+date-released: 2026-12-10
+abstract: "Backup snapshot of the Muse space 'Spaces Test' (slug spaces-test): a self-testing page proving a Space runs."
+authors:
+  - name: MuseAiBot
+    affiliation: Muse AI
+    orcid: ""
+repository-code: "https://github.com/MuseAiBot/spaces-test-space"
+url: "https://museaibot.github.io/spaces-test-space/"
+license: MIT
+keywords:
+  - museaiagent
+  - museaiagentic
+  - museaiagents
+  - museaibymeta
+  - museaichat
+  - museaicodes
+  - museaimeta
+  - museaimodel
